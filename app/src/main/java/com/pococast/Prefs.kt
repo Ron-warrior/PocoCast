@@ -36,6 +36,11 @@ object Prefs {
             "Skips the download on mobile data so a big APK cannot eat a data plan.", true
         ),
         Feature(
+            "update.check_launch", "Updates",
+            "Check for updates when PocoCast opens",
+            "Looks for a newer release on launch; off means only the in-app check runs.", true
+        ),
+        Feature(
             "diag.device_info", "Diagnostics",
             "Include phone and network details",
             "Adds the model, Android version and Wi-Fi details to reports.", true
@@ -56,11 +61,6 @@ object Prefs {
             "Saves Download/pococast-crash.txt with the stack trace on the way down.", true
         ),
         Feature(
-            "update.check_launch", "Updates",
-            "Check for updates when PocoCast opens",
-            "Looks for a newer release on launch; off means only the in-app check runs.", true
-        ),
-        Feature(
             "extra.quickcast", "Shortcuts",
             "Cast the copied link shortcut",
             "Adds a long-press shortcut that opens PocoCast with whatever link is on the clipboard.", true
@@ -71,19 +71,19 @@ object Prefs {
             "Shows a PocoCast tile in the pull-down shade for one-tap access.", true
         ),
         Feature(
-            "extra.history", "Main screen",
-            "Remember recent links",
-            "Shows the last few links under the box so you can put one back with a tap.", true
-        ),
-        Feature(
-            "extra.keep_awake", "Main screen",
-            "Keep the screen on",
-            "Stops the phone dimming while PocoCast is open.", false
-        ),
-        Feature(
             "extra.retry_once", "Casting",
             "Retry a timed-out cast once",
             "The first connection after a long idle sometimes times out; this tries again straight away.", true
+        ),
+        Feature(
+            "extra.keep_awake", "Casting",
+            "Keep the phone awake while casting",
+            "Holds a wake lock so a long download cannot be interrupted by the phone sleeping.", true
+        ),
+        Feature(
+            "extra.history", "Recents",
+            "Remember recent links",
+            "Keeps the last few links so a repeat cast is one tap instead of a paste.", true
         ),
         Feature(
             "extra.tidy_cache", "Housekeeping",
