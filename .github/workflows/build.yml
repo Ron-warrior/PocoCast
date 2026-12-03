@@ -24,23 +24,14 @@ jobs:
       - name: Fetch the sender library
         run: bash scripts/bootstrap.sh
 
-      # Keeps the signing key between runs. Without this every build would have a
-      # different key and Android would refuse to install a new build over the
-      # one already on the phone.
-      - uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: pococast-debug-signing-key
-
-      - name: Keep one signing key
+      # The signing key lives in the repository, not in the CI cache. A cache can
+      # be evicted, and when it was, the build quietly generated a fresh key —
+      # Android then refuses to install the update over the copy on the phone.
+      - name: Use the committed signing key
         run: |
           mkdir -p ~/.android
-          if [ ! -f ~/.android/debug.keystore ]; then
-            keytool -genkeypair -keystore ~/.android/debug.keystore \
-              -storepass android -keypass android -alias androiddebugkey \
-              -dname "CN=Android Debug,O=Android,C=US" \
-              -keyalg RSA -keysize 2048 -validity 10000
-          fi
+          base64 -d signing/debug.keystore.base64 > ~/.android/debug.keystore
+          test -s ~/.android/debug.keystore
 
       # A release build, not a debug one: debuggable APKs are what Play Protect
       # treats as unsafe, and the release variant is signed with the same key so
@@ -54,7 +45,7 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
 
       # One release per version. The asset carries the version in its name so
-      # the phone's Downloads folder shows PocoCast-0.4.2.apk instead of a
+      # the phone's Downloads folder shows PocoCast-0.5.4.apk instead of a
       # pile of app-release (1).apk files.
       - name: Publish the APK
         env:
