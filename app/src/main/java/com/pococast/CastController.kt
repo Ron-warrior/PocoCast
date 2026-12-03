@@ -96,24 +96,43 @@ class CastController {
         askPin: () -> String?
     ) {
         this.target = target
+        Recents.rememberTv(context, target.host, target.name)
+        if (Prefs.isOn(context, "extra.history")) Recents.remember(context, raw)
         Diag.log("cast: target=" + target.name + " " + target.host + ":" + target.port +
             " type=" + target.type + " caps=" + target.capabilities)
         Diag.log("cast: input=" + raw.take(160))
 
-        keepAwake(context)
+        if (Prefs.isOn(context, "extra.keep_awake")) keepAwake(context)
         val handshake = pair(context, target, say, askPin)
             ?: throw IOException("pairing with ${target.name} failed")
         Diag.log("pairing: completed, sessionKey=" + (handshake.sessionKey?.size ?: 0) + "B")
 
         say("Setting up the AirPlay session…")
-        val controller = AirplayVideoController(target.host, handshake)
-        controller.onEvent = { firstLine, body ->
-            Diag.log("event: " + firstLine + " body=" + body.size + "B")
+        var controller = AirplayVideoController(target.host, handshake)
+        val attach = {
+            controller.onEvent = { firstLine, body ->
+                Diag.log("event: " + firstLine + " body=" + body.size + "B")
+            }
+            controller.onConnectionLost = {
+                Diag.log("session: connection lost (feedback keepalive failed)")
+            }
         }
-        controller.onConnectionLost = { Diag.log("session: connection lost (feedback keepalive failed)") }
-        val connected = controller.connect()
+        attach()
+        var connected = controller.connect()
         Diag.log("session: connect=" + connected + " lastStatus=" + controller.lastStatus +
             " lastError=" + controller.lastError)
+        if (!connected && Prefs.isOn(context, "extra.retry_once")) {
+            // The first SETUP after a long idle is the one that times out; a fresh
+            // socket straight away is the cheapest way to find out if it was idle.
+            Diag.log("session: first connect failed, retrying once")
+            say("No answer in time — retrying once…")
+            runCatching { controller.close() }
+            controller = AirplayVideoController(target.host, handshake)
+            attach()
+            connected = controller.connect()
+            Diag.log("session: retry connect=" + connected + " lastStatus=" +
+                controller.lastStatus + " lastError=" + controller.lastError)
+        }
         if (!connected) {
             throw IOException("the Apple TV refused the session setup (SETUP/RECORD)")
         }
