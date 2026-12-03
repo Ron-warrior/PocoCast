@@ -61,6 +61,30 @@ class SettingsActivity : Activity() {
         status = label("", 12f, skin.muted).apply { setLineSpacing(dp(3).toFloat(), 1f) }
         body.addView(status, matchWrap(top = 22))
 
+        body.addView(sectionLabel("Recent links"), matchWrap(top = 26))
+        val recent = Recents.links(this)
+        if (recent.isEmpty()) {
+            body.addView(
+                label("Nothing yet — cast something once and it appears here.", 11.5f, skin.muted)
+                    .apply { setLineSpacing(dp(3).toFloat(), 1f) },
+                matchWrap(top = 8)
+            )
+        } else {
+            recent.forEach { url ->
+                body.addView(
+                    action(middleOf(url)) {
+                        val clipboard =
+                            getSystemService(CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                        clipboard?.setPrimaryClip(
+                            android.content.ClipData.newPlainText("link", url)
+                        )
+                        updateStatus("Copied " + middleOf(url) + " — paste it on the main screen.")
+                    },
+                    matchWrap(top = 8)
+                )
+            }
+        }
+
         body.addView(sectionLabel("Housekeeping"), matchWrap(top = 26))
         body.addView(action("Save a diagnostics report now") { saveReport() }, matchWrap(top = 8))
         body.addView(action("Copy the last report to the clipboard") { copyReport() }, matchWrap(top = 8))
@@ -246,6 +270,14 @@ class SettingsActivity : Activity() {
             val result = TvProbe.check(tv.first)
             runOnUiThread { updateStatus(result) }
         }.apply { isDaemon = true }.start()
+    }
+
+    /** Host plus the tail of a link, so the list stays readable. */
+    private fun middleOf(url: String): String {
+        val host = runCatching { java.net.URI(url).host }.getOrNull()
+            ?: return url.take(48)
+        val tail = url.substringAfterLast('/').substringAfterLast('=')
+        return host + " · " + (if (tail.length > 22) tail.take(20) + "…" else tail.ifEmpty { "link" })
     }
 
     private fun forgetLinks() {
