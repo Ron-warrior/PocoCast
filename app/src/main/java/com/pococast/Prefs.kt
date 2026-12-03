@@ -71,6 +71,21 @@ object Prefs {
             "Shows a PocoCast tile in the pull-down shade for one-tap access.", true
         ),
         Feature(
+            "extra.history", "Main screen",
+            "Remember recent links",
+            "Shows the last few links under the box so you can put one back with a tap.", true
+        ),
+        Feature(
+            "extra.keep_awake", "Main screen",
+            "Keep the screen on",
+            "Stops the phone dimming while PocoCast is open.", false
+        ),
+        Feature(
+            "extra.retry_once", "Casting",
+            "Retry a timed-out cast once",
+            "The first connection after a long idle sometimes times out; this tries again straight away.", true
+        ),
+        Feature(
             "extra.tidy_cache", "Housekeeping",
             "Clean old downloads on launch",
             "Deletes cached casts and stale update files every time the app starts.", false
