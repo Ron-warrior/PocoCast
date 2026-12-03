@@ -65,6 +65,8 @@ class SettingsActivity : Activity() {
         body.addView(action("Save a diagnostics report now") { saveReport() }, matchWrap(top = 8))
         body.addView(action("Copy the last report to the clipboard") { copyReport() }, matchWrap(top = 8))
         body.addView(action("Clear downloaded update files") { clearUpdates() }, matchWrap(top = 8))
+        body.addView(action("Test the last Apple TV") { testTv() }, matchWrap(top = 8))
+        body.addView(action("Forget recent links") { forgetLinks() }, matchWrap(top = 8))
         body.addView(action("Reset every switch to its default") { reset() }, matchWrap(top = 8))
 
         body.addView(
@@ -231,6 +233,24 @@ class SettingsActivity : Activity() {
             if (removed) "Cleared " + (freed / 1024 / 1024) + " MB of downloaded updates."
             else "Nothing to clear."
         )
+    }
+
+    private fun testTv() {
+        val tv = Recents.lastTv(this)
+        if (tv == null) {
+            updateStatus("Cast once first, so PocoCast knows which TV to test.")
+            return
+        }
+        updateStatus("Testing " + tv.second + "…")
+        Thread {
+            val result = TvProbe.check(tv.first)
+            runOnUiThread { updateStatus(result) }
+        }.apply { isDaemon = true }.start()
+    }
+
+    private fun forgetLinks() {
+        Recents.forget(this)
+        updateStatus("Recent links cleared.")
     }
 
     private fun reset() {
