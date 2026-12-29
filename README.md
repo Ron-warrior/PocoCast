@@ -1,5 +1,9 @@
 # PocoCast
 
+[![Build APK](https://github.com/Ron-warrior/PocoCast/actions/workflows/build.yml/badge.svg)](https://github.com/Ron-warrior/PocoCast/actions/workflows/build.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Ron-warrior/PocoCast?label=release)](https://github.com/Ron-warrior/PocoCast/releases)
+
 Cast a link, or a YouTube video, from an Android phone to an Apple TV 4K over AirPlay.
 
 The Apple TV has no Google Cast and Android has no AirPlay, so the phone has to
@@ -43,7 +47,9 @@ bash scripts/bootstrap.sh
 
 The APK lands in `app/build/outputs/apk/debug/`.
 
-Requirements: JDK 17, Android SDK platform 33 and build-tools 33.0.2.
+Requirements: JDK 17, Android SDK platform 34 (compileSdk 34, targetSdk 33).
+`scripts/bootstrap.sh` also copies in the Gradle 7.6 wrapper and the `sender/`
+module from the pinned AirSonic commit.
 
 ## Limitations
 
