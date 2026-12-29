@@ -60,4 +60,4 @@ Requirements: JDK 17, Android SDK platform 33 and build-tools 33.0.2.
   Noncommercial License 1.0.0. Personal and other noncommercial use is free;
   commercial use requires the author's written consent.
 - **NewPipeExtractor**: GPL-3.0. It is used unmodified as a dependency.
-- The rest of this repository is the project's own code.
+- The rest of this repository is the project's own code, licensed under GPL-3.0.
