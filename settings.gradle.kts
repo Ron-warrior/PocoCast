@@ -7,4 +7,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "PocoCast"
 include(":sender")
+include(":airplay")
 include(":app")

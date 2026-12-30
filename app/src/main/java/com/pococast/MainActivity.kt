@@ -20,7 +20,6 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
-import com.airsonic.sender.api.AirDevice
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -42,7 +41,7 @@ class MainActivity : Activity() {
     private lateinit var updateAction: TextView
     private var pendingUpdate: Updater.Release? = null
 
-    private var selected: AirDevice? = null
+    private var selected: CastDevice? = null
     private var busy = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -296,7 +295,7 @@ class MainActivity : Activity() {
         return row
     }
 
-    private fun deviceCard(device: AirDevice, chosen: Boolean): View {
+    private fun deviceCard(device: CastDevice, chosen: Boolean): View {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL

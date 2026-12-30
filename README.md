@@ -15,10 +15,12 @@ and drives an AirPlay session with the TV.
 
 The release APK builds in CI and is published on the
 [Releases page](https://github.com/Ron-warrior/PocoCast/releases/latest). The
-pairing and play-queue paths in the code were worked out against an Apple TV 4K
-on tvOS 26 and 27; older tvOS versions and other AirPlay receivers are untested.
-Treat the first cast as a test: report what the status line says and whether the
-TV starts playing.
+pairing and play-queue paths in the current default (AirSonic-based) path were
+worked out against an Apple TV 4K on tvOS 26 and 27; older tvOS versions and
+other AirPlay receivers are untested. The new in-repo `airplay/` sender is
+experimental and has not been tested on a real Apple TV yet. Treat the first
+cast as a test: report what the status line says and whether the TV starts
+playing.
 
 ## What you can cast
 
@@ -82,8 +84,9 @@ permission, which PocoCast asks for only when you turn them on in Extras.
 
 ## Build
 
-The sender library is not committed (it is noncommercially licensed), so fetch
-it first:
+The AirSonic sender library is not committed (it is noncommercially licensed),
+so fetch it first. The in-repo `airplay/` module (GPL-3.0) is part of the
+checkout and needs no fetch:
 
 ```bash
 bash scripts/bootstrap.sh
@@ -96,6 +99,18 @@ Requirements: JDK 17, Android SDK platform 34 (compileSdk 34, targetSdk 33,
 minSdk 29). `scripts/bootstrap.sh` copies in the Gradle 7.6 wrapper and the
 `sender/` module from the pinned AirSonic commit, and patches the fetched sender
 to send `X-Apple-Client-Name: PocoCast`, which tvOS 27 needs for pairing.
+
+Run the built-in sender's JVM tests (no phone or TV needed):
+
+```bash
+./gradlew :airplay:testDebugUnitTest
+```
+
+The built-in sender is behind the experimental **Use the built-in AirPlay
+sender** switch in Extras. It is off by default: the default cast path still
+uses the AirSonic sender until the built-in one has been validated on a real
+Apple TV. See [airplay/PROTOCOL.md](airplay/PROTOCOL.md) for the protocol steps
+and test coverage.
 
 Release builds are signed with the fixed key in `signing/debug.keystore` so
 updates install over earlier versions. Copy it to `~/.android/debug.keystore`,
@@ -134,9 +149,17 @@ default.
 
 ## Licences
 
+- **PocoCast** is licensed under GPL-3.0. This includes the in-repo `airplay/`
+  module, PocoCast's own AirPlay sender written to replace the noncommercial
+  AirSonic library. See [airplay/NOTICE](airplay/NOTICE) for protocol design
+  references (pyatv under MIT, Kite under LGPL-3.0; no Kite code is copied).
 - **AirSonic sender** (`sender/`, fetched by the bootstrap script): PolyForm
   Noncommercial License 1.0.0. Personal and other noncommercial use is free;
-  commercial use requires the author's written consent.
+  commercial use requires the author's written consent. Those terms do not
+  combine with GPL-3.0 redistribution, so the AirSonic path is being retired:
+  the built-in `airplay/` module is the replacement, but until it is validated
+  on a TV and made the default, the bootstrap script still fetches AirSonic and
+  the default cast path still uses it.
 - **NewPipeExtractor**: GPL-3.0. It is used unmodified as a dependency.
 - Other dependencies (AndroidX, Shizuku, libadb-android, Bouncy Castle,
   Conscrypt, Rhino, Kotlin coroutines) are used unmodified under their own

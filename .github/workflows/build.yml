@@ -35,6 +35,11 @@ jobs:
           cp signing/debug.keystore ~/.android/debug.keystore
           test -s ~/.android/debug.keystore
 
+      # The in-repo AirPlay sender is plain JVM-testable; run its fake-device
+      # and test-vector suite before building the APK.
+      - name: Run built-in AirPlay sender tests
+        run: ./gradlew :airplay:testDebugUnitTest --no-daemon --stacktrace
+
       # A release build, not a debug one: debuggable APKs are what Play Protect
       # treats as unsafe, and the release variant is signed with the same key so
       # updates still install over the copy already on the phone.

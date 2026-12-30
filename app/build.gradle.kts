@@ -40,6 +40,7 @@ android {
 }
 dependencies {
     implementation(project(":sender"))
+    implementation(project(":airplay"))
     implementation("androidx.core:core-ktx:1.10.1")
     // Silently installs its own updates through the user's Shizuku (ADB shell).
     implementation("dev.rikka.shizuku:api:13.1.5")

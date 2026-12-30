@@ -1,0 +1,53 @@
+PocoCast airplay module — third-party notices
+
+The `airplay/` module is part of PocoCast and is licensed under the GNU General
+Public License, version 3.0 only (GPL-3.0-only). See the repository's LICENSE
+file. Its protocol implementation is original PocoCast code; no code from
+AirSonic's sender library (PolyForm Noncommercial License 1.0.0) is used in
+this module.
+
+Protocol design references
+==========================
+
+pyatv (https://github.com/postlund/pyatv)
+-----------------------------------------
+Used as the primary protocol reference for HAP pairing (TLV8, SRP-6a,
+pair-verify), HAP transport encryption, RTSP session setup, the timing server
+and the event channel, and as the source of the TLV8 test vectors. pyatv is
+distributed under the MIT License:
+
+The MIT License (MIT)
+
+Copyright (c) 2020 Pierre Ståhl
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Kite (https://github.com/itsHenry35/Kite)
+-----------------------------------------
+Used as a secondary protocol design reference (HAP encrypted framing, event
+channel key direction, timing server packet layout, AirPlay 2 SETUP bodies).
+Kite is licensed under the GNU Lesser General Public License, version 3.0
+(LGPL-3.0). No code from Kite is copied into this module; the shared details
+are protocol facts documented in `airplay/PROTOCOL.md`.
+
+AirSonic sender
+---------------
+The legacy `sender/` library is fetched separately by `scripts/bootstrap.sh`
+and is licensed under the PolyForm Noncommercial License 1.0.0. It is not part
+of the `airplay/` module and no code from it is used here.

@@ -18,9 +18,20 @@ bash scripts/bootstrap.sh
 ```
 
 Requirements: JDK 17, Android SDK platform 34 (compileSdk 34, targetSdk 33,
-minSdk 29). `scripts/bootstrap.sh` fetches the sender library and the Gradle 7.6
-wrapper first. CI builds and publishes the release APK on every push to `main`
-with `.github/workflows/build.yml`.
+minSdk 29). `scripts/bootstrap.sh` fetches the AirSonic sender library and the
+Gradle 7.6 wrapper first. CI builds and publishes the release APK on every push
+to `main` with `.github/workflows/build.yml`.
+
+The in-repo `airplay/` module is PocoCast's own GPL-3.0 AirPlay sender (the
+legacy AirSonic path is still the default until that module is validated on a
+real Apple TV). Its JVM tests run without a phone or TV:
+
+```bash
+./gradlew :airplay:testDebugUnitTest
+```
+
+See [airplay/PROTOCOL.md](airplay/PROTOCOL.md) for the protocol steps, file map
+and current validation status.
 
 ## Ground rules
 

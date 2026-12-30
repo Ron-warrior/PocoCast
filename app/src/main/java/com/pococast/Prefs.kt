@@ -76,6 +76,11 @@ object Prefs {
             "The first connection after a long idle sometimes times out; this tries again straight away.", true
         ),
         Feature(
+            "sender.builtin", "Casting",
+            "Use the built-in AirPlay sender",
+            "Experimental: PocoCast talks to the Apple TV itself instead of using the AirSonic sender library. Leave off to keep the current behaviour.", false
+        ),
+        Feature(
             "extra.keep_awake", "Casting",
             "Keep the phone awake while casting",
             "Holds a wake lock so a long download cannot be interrupted by the phone sleeping.", true
