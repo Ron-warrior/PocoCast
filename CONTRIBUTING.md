@@ -4,10 +4,10 @@ Issues and pull requests are welcome.
 
 ## Before you start
 
-- Read the README's **Status** and **Limitations** sections. The app has not yet
-  been verified against a physical Apple TV, so a clear report from a real run
-  (status line plus whether the TV started playing) is the most useful
-  contribution there is.
+- Read the README's **Status** and **Limitations** sections. Real-device reports
+  are the most useful contribution: include the phone model, Android version,
+  Apple TV model and tvOS version, the status line, and whether the TV started
+  playing. Export diagnostics from the app if a cast fails.
 - Open an issue first for anything larger than a bug fix.
 
 ## Building
@@ -17,13 +17,16 @@ bash scripts/bootstrap.sh
 ./gradlew :app:assembleDebug
 ```
 
-Requirements: JDK 17, Android SDK platform 33 and build-tools 33.0.2. CI builds
-release APKs on every push to `main` with `.github/workflows/build.yml`.
+Requirements: JDK 17, Android SDK platform 34 (compileSdk 34, targetSdk 33,
+minSdk 29). `scripts/bootstrap.sh` fetches the sender library and the Gradle 7.6
+wrapper first. CI builds and publishes the release APK on every push to `main`
+with `.github/workflows/build.yml`.
 
 ## Ground rules
 
 - Keep changes small and focused; one fix per pull request.
 - Do not commit downloaded media, APKs, `sender/` sources or new keystores.
+  `signing/debug.keystore` is the fixed release signing key; do not replace it.
 - Match the existing Kotlin style (explicit names, short comments that explain
   why, no new dependencies without a reason in the description).
 - Say what you ran. If a change has not been tried on a device, state that in

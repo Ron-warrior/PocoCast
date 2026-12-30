@@ -15,11 +15,12 @@ Only the latest release receives fixes.
 
 - PocoCast talks to AirPlay receivers on the local network and runs a small
   Range-capable HTTP server on the phone for media the TV cannot fetch itself.
-  Reports about that server accepting requests from other hosts on the LAN, path
-  traversal, or pairing-key handling are in scope.
-- `signing/debug.keystore.base64` is the app's fixed signing key, committed on
-  purpose so that every CI build signs with the same certificate and updates
-  install over previous versions. Its presence alone is not a vulnerability;
-  report it if you can show an attack path through the official release channel.
+  The server accepts only LAN and loopback clients and serves one random path;
+  reports about that server, path traversal, or pairing-key handling are in
+  scope.
+- `signing/debug.keystore` is the app's fixed signing key, committed on purpose
+  so that every CI build signs with the same certificate and updates install
+  over previous versions. Its presence alone is not a vulnerability; report it
+  if you can show an attack path through the official release channel.
 - The AirSonic sender library fetched by `scripts/bootstrap.sh` is third-party
   code under PolyForm Noncommercial 1.0.0; concerns in it belong upstream.

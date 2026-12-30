@@ -56,10 +56,4 @@ object Notify {
             context.getSystemService(NotificationManager::class.java)?.notify(ID, notification)
         }
     }
-
-    fun clear(context: Context) {
-        runCatching {
-            context.getSystemService(NotificationManager::class.java)?.cancel(ID)
-        }
-    }
 }

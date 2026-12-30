@@ -10,8 +10,8 @@ import android.util.TypedValue
 import android.widget.TextView
 
 /**
- * Design tokens borrowed from the leaving-cert study app: navy header, cyan
- * accent, warm paper, 12dp cards, uppercase eyebrows and 999dp pills.
+ * Design tokens: navy header, cyan accent, warm paper, 12dp cards, uppercase
+ * section labels and 999dp pills.
  */
 class Skin(private val context: Context) {
     fun color(id: Int): Int = context.getColor(id)
@@ -63,7 +63,7 @@ fun Context.gradient(vararg colors: Int): GradientDrawable =
 fun Context.ripple(content: Drawable, color: Int): RippleDrawable =
     RippleDrawable(ColorStateList.valueOf(color), content, null)
 
-/** Text in the study app's voice: system sans, tabular numbers, tight leading. */
+/** Text style used across the app: system sans, tight leading. */
 fun Context.label(
     text: CharSequence,
     sizeSp: Float,

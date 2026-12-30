@@ -27,12 +27,12 @@ jobs:
       # The signing key lives in the repository, not in the CI cache. A cache can
       # be evicted, and when it was, the build quietly generated a fresh key —
       # Android then refuses to install the update over the copy on the phone.
-      # signing/debug.keystore.base64 is the keystore itself (the name is left
-      # over from an earlier attempt that stored it base64-encoded).
+      # signing/debug.keystore is the keystore itself, copied to the path
+      # app/build.gradle.kts reads.
       - name: Use the committed signing key
         run: |
           mkdir -p ~/.android
-          cp signing/debug.keystore.base64 ~/.android/debug.keystore
+          cp signing/debug.keystore ~/.android/debug.keystore
           test -s ~/.android/debug.keystore
 
       # A release build, not a debug one: debuggable APKs are what Play Protect

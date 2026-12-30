@@ -1,9 +1,14 @@
 *.iml
 .gradle
+.kotlin/
 /local.properties
 /.idea
 build/
+*.apk
 /captures
 .externalNativeBuild
 .cxx
 sender/
+/gradlew
+/gradlew.bat
+/gradle/wrapper/gradle-wrapper.jar

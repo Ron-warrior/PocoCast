@@ -292,9 +292,6 @@ object Updater {
         return su.any { File(it).exists() }
     }
 
-    /** True when an update can be installed without the system installer screen. */
-    fun canInstallSilently(): Boolean = shizukuAllowed() || hasRoot()
-
     /**
      * Installs [apk] over the running app. Returns null on success, otherwise
      * the reason it could not run. Blocking; call it off the main thread.

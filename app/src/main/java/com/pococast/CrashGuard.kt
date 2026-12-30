@@ -26,7 +26,7 @@ object CrashGuard {
 
     private fun write(context: Context, thread: Thread, error: Throwable) {
         val stamp = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
-        val text = buildString {
+        val raw = buildString {
             appendLine("PocoCast crash report")
             appendLine("when: " + stamp)
             appendLine("thread: " + thread.name)
@@ -40,6 +40,7 @@ object CrashGuard {
             appendLine("-- recent steps --")
             appendLine(Diag.trace())
         }
+        val text = if (Prefs.isOn(context, "diag.redact")) Diag.redact(raw) else raw
         val dir = File(context.getExternalFilesDir(null) ?: context.filesDir, "diagnostics")
         if (!dir.exists()) dir.mkdirs()
         val file = File(dir, "pococast-crash.txt")

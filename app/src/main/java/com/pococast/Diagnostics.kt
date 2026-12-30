@@ -210,6 +210,6 @@ object Diag {
     }.getOrElse { "logcat unavailable: " + it.javaClass.simpleName + ": " + it.message }
 
     /** Media URLs carry short-lived tokens; keep the shape, drop the query. */
-    private fun redact(text: String): String =
+    fun redact(text: String): String =
         Regex("(https?://[^\\s?]+)\\?[^\\s]*").replace(text) { it.groupValues[1] + "?<query stripped>" }
 }

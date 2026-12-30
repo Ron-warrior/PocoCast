@@ -21,7 +21,6 @@ import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 import com.airsonic.sender.api.AirDevice
-import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -45,7 +44,6 @@ class MainActivity : Activity() {
 
     private var selected: AirDevice? = null
     private var busy = false
-    private var lastReport: File? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -664,7 +662,6 @@ class MainActivity : Activity() {
     /** Writes the report into Downloads; returns the visible path, or null. */
     private fun saveReport(): String? {
         val file = runCatching { Diag.writeReport(this, cast.about()) }.getOrNull() ?: return null
-        lastReport = file
         return Diag.saveToDownloads(this, file)
     }
 
