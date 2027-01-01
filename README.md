@@ -118,7 +118,7 @@ as CI does, then run `./gradlew :app:assembleRelease`.
 
 The APK build, version lookup and GitHub release upload use the shared
 [android-kit](https://github.com/Ron-warrior/android-kit) pinned at
-`30e07d3529932f73fcf9513293df6d32c514d463`. `scripts/android-kit.sh` fetches
+`49f73ba2f3302371f8f32758f92091394965f80a`. `scripts/android-kit.sh` fetches
 that exact revision into a cache and runs its `apk-build.sh`, `version.sh` or
 `apk-publish.sh`; CI calls the wrapper for the release build and the release
 upload (the bootstrap and committed-keystore steps stay in this repo because
