@@ -116,6 +116,22 @@ Release builds are signed with the fixed key in `signing/debug.keystore` so
 updates install over earlier versions. Copy it to `~/.android/debug.keystore`,
 as CI does, then run `./gradlew :app:assembleRelease`.
 
+The APK build, version lookup and GitHub release upload use the shared
+[android-kit](https://github.com/Ron-warrior/android-kit) pinned at
+`30e07d3529932f73fcf9513293df6d32c514d463`. `scripts/android-kit.sh` fetches
+that exact revision into a cache and runs its `apk-build.sh`, `version.sh` or
+`apk-publish.sh`; CI calls the wrapper for the release build and the release
+upload (the bootstrap and committed-keystore steps stay in this repo because
+they are PocoCast-specific). To build a release locally:
+
+```bash
+bash scripts/bootstrap.sh
+mkdir -p ~/.android && cp signing/debug.keystore ~/.android/debug.keystore
+bash scripts/android-kit.sh build --app PocoCast --gradle-dir . --mode release
+```
+
+The signed APK and its checksum land in `dist/`.
+
 ## Permissions and privacy
 
 - `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`,
