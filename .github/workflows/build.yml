@@ -42,14 +42,18 @@ jobs:
 
       # A release build, not a debug one: debuggable APKs are what Play Protect
       # treats as unsafe, and the release variant is signed with the same key so
-      # updates still install over the copy already on the phone.
+      # updates still install over the copy already on the phone. The shared
+      # android-kit (pinned in scripts/android-kit.sh) runs Gradle, names the
+      # APK PocoCast-<version>.apk and writes its .sha256 file under dist/.
       - name: Assemble release APK
-        run: ./gradlew assembleRelease --no-daemon --stacktrace
+        run: bash scripts/android-kit.sh build --app PocoCast --gradle-dir . --mode release
 
       - uses: actions/upload-artifact@v4
         with:
           name: pococast-release
-          path: app/build/outputs/apk/release/*.apk
+          path: |
+            dist/PocoCast-*.apk
+            dist/PocoCast-*.apk.sha256
 
       # One release per version. The asset carries the version in its name so
       # the phone's Downloads folder shows PocoCast-0.5.5.apk instead of a
@@ -59,12 +63,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          version="$(grep -m1 '^ *versionName = ' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')"
+          version="$(bash scripts/android-kit.sh version name app/build.gradle.kts)"
           if [ -z "$version" ]; then echo "no versionName in app/build.gradle.kts"; exit 1; fi
-          asset="PocoCast-${version}.apk"
-          cp app/build/outputs/apk/release/app-release.apk "$asset"
-          gh release view "v${version}" >/dev/null 2>&1 || \
-            gh release create "v${version}" --title "PocoCast ${version}" \
-              --notes "PocoCast ${version} — signed release APK built from ${GITHUB_SHA:0:7}."
-          gh release upload "v${version}" "$asset" --clobber
-          echo "Published $asset on release v${version}"
+          notes="$RUNNER_TEMP/pococast-release-notes.txt"
+          printf 'PocoCast %s — signed release APK built from %s.\n' "$version" "${GITHUB_SHA:0:7}" > "$notes"
+          bash scripts/android-kit.sh publish --app PocoCast --version "$version" \
+            --tag "v${version}" --title "PocoCast ${version}" \
+            --file "dist/PocoCast-${version}.apk" --notes-file "$notes"
