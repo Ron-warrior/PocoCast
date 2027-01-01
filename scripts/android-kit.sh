@@ -13,11 +13,11 @@
 # local checkout (for example while testing kit changes).
 set -euo pipefail
 
-ANDROID_KIT_REF="49f73ba2f3302371f8f32758f92091394965f80a"
+ANDROID_KIT_REF="f979299909a5bfa73f4440910aeff7172e909261"
 ANDROID_KIT_URL="https://github.com/Ron-warrior/android-kit/archive/${ANDROID_KIT_REF}.tar.gz"
 
 [ $# -ge 1 ] || {
-    echo "usage: $0 <version|build|publish|keystore-from-env> [args...]" >&2
+    echo "usage: $0 <version|build|publish|readiness|keystore-from-env> [args...]" >&2
     exit 2
 }
 script=$1
@@ -26,6 +26,7 @@ case "$script" in
     version) kit_file="version.sh" ;;
     build) kit_file="apk-build.sh" ;;
     publish) kit_file="apk-publish.sh" ;;
+    readiness) kit_file="release-readiness.sh" ;;
     keystore-from-env) kit_file="keystore-from-env.sh" ;;
     *) echo "unknown android-kit script: $script" >&2; exit 2 ;;
 esac

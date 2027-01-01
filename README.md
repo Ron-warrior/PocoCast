@@ -118,11 +118,12 @@ as CI does, then run `./gradlew :app:assembleRelease`.
 
 The APK build, version lookup and GitHub release upload use the shared
 [android-kit](https://github.com/Ron-warrior/android-kit) pinned at
-`49f73ba2f3302371f8f32758f92091394965f80a`. `scripts/android-kit.sh` fetches
-that exact revision into a cache and runs its `apk-build.sh`, `version.sh` or
-`apk-publish.sh`; CI calls the wrapper for the release build and the release
-upload (the bootstrap and committed-keystore steps stay in this repo because
-they are PocoCast-specific). To build a release locally:
+`f979299909a5bfa73f4440910aeff7172e909261`. `scripts/android-kit.sh` fetches
+that exact revision into a cache and runs its `apk-build.sh`, `version.sh`,
+`release-readiness.sh` or `apk-publish.sh`; CI calls the wrapper for the
+release build, release readiness check and release upload (the bootstrap and
+committed-keystore steps stay in this repo because they are PocoCast-specific).
+CI also caches Gradle dependencies between runs. To build a release locally:
 
 ```bash
 bash scripts/bootstrap.sh
