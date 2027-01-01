@@ -13,7 +13,7 @@ and drives an AirPlay session with the TV.
 
 ## Status
 
-The release APK builds in CI and is published on the
+The release APK builds in CI; new versions are published on the
 [Releases page](https://github.com/Ron-warrior/PocoCast/releases/latest). The
 pairing and play-queue paths in the current default (AirSonic-based) path were
 worked out against an Apple TV 4K on tvOS 26 and 27; older tvOS versions and
@@ -118,12 +118,17 @@ as CI does, then run `./gradlew :app:assembleRelease`.
 
 The APK build, version lookup and GitHub release upload use the shared
 [android-kit](https://github.com/Ron-warrior/android-kit) pinned at
-`f979299909a5bfa73f4440910aeff7172e909261`. `scripts/android-kit.sh` fetches
-that exact revision into a cache and runs its `apk-build.sh`, `version.sh`,
-`release-readiness.sh` or `apk-publish.sh`; CI calls the wrapper for the
-release build, release readiness check and release upload (the bootstrap and
-committed-keystore steps stay in this repo because they are PocoCast-specific).
-CI also caches Gradle dependencies between runs. To build a release locally:
+`21bb9b7bbc22fde984e85f4a86c54d960ffb32e2`. CI calls the kit's reusable
+`android-release.yml` workflow, which runs the kit's `apk-build.sh`,
+`version.sh` and `release-readiness.sh` scripts, runs `apk-publish.sh` only
+when a new release version is ready to publish, and caches Gradle
+dependencies between runs. The steps around the kit stay in this repo
+because they are PocoCast-specific: the `pre-build` hook fetches the AirSonic
+sender with `scripts/bootstrap.sh`, copies the committed
+`signing/debug.keystore` into place for release signing, and runs the
+`:airplay:testDebugUnitTest` suite before the APK is built.
+`scripts/android-kit.sh` fetches that exact revision into a cache for local
+builds. To build a release locally:
 
 ```bash
 bash scripts/bootstrap.sh

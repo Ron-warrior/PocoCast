@@ -11,91 +11,30 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Cache Gradle
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/gradle.properties') }}
-          restore-keys: |
-            gradle-${{ runner.os }}-
-
-      # The sender library is licensed under PolyForm Noncommercial 1.0.0, so it
-      # is fetched at build time instead of being committed to this repository.
-      - name: Fetch the sender library
-        run: bash scripts/bootstrap.sh
-
-      # The signing key lives in the repository, not in the CI cache. A cache can
-      # be evicted, and when it was, the build quietly generated a fresh key —
-      # Android then refuses to install the update over the copy on the phone.
-      # signing/debug.keystore is the keystore itself, copied to the path
-      # app/build.gradle.kts reads.
-      - name: Use the committed signing key
-        run: |
-          mkdir -p ~/.android
-          cp signing/debug.keystore ~/.android/debug.keystore
-          test -s ~/.android/debug.keystore
-
-      # The in-repo AirPlay sender is plain JVM-testable; run its fake-device
-      # and test-vector suite before building the APK.
-      - name: Run built-in AirPlay sender tests
-        run: ./gradlew :airplay:testDebugUnitTest --no-daemon --stacktrace
-
-      # A release build, not a debug one: debuggable APKs are what Play Protect
-      # treats as unsafe, and the release variant is signed with the same key so
-      # updates still install over the copy already on the phone. The shared
-      # android-kit (pinned in scripts/android-kit.sh) runs Gradle, names the
-      # APK PocoCast-<version>.apk and writes its .sha256 file under dist/.
-      - name: Assemble release APK
-        run: bash scripts/android-kit.sh build --app PocoCast --gradle-dir . --mode release
-
-      - name: Release readiness check
-        id: readiness
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          version="$(bash scripts/android-kit.sh version name app/build.gradle.kts)"
-          apk="dist/PocoCast-${version}.apk"
-          last_tag="$(gh release list --limit 1 --json tagName --jq '.[0].tagName // empty')"
-          args=(--app PocoCast --apk "$apk" --gradle-file app/build.gradle.kts
-                --expected-target-sdk 33 --allow-rebuild-current
-                --summary-file "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT")
-          if [ -n "$last_tag" ]; then args+=(--last-release-tag "$last_tag"); else args+=(--first-release); fi
-          bash scripts/android-kit.sh readiness "${args[@]}"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pococast-release
-          path: |
-            dist/PocoCast-*.apk
-            dist/PocoCast-*.apk.sha256
-
-      # One release per version. The asset carries the version in its name so
-      # the phone's Downloads folder shows PocoCast-0.5.5.apk instead of a
-      # pile of app-release (1).apk files.
-      - name: Publish the APK
-        if: github.event_name != 'pull_request' && steps.readiness.outputs.new_release == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          version="$(bash scripts/android-kit.sh version name app/build.gradle.kts)"
-          if [ -z "$version" ]; then echo "no versionName in app/build.gradle.kts"; exit 1; fi
-          notes="$RUNNER_TEMP/pococast-release-notes.txt"
-          printf 'PocoCast %s — signed release APK built from %s.\n' "$version" "${GITHUB_SHA:0:7}" > "$notes"
-          bash scripts/android-kit.sh publish --app PocoCast --version "$version" \
-            --tag "v${version}" --title "PocoCast ${version}" \
-            --file "dist/PocoCast-${version}.apk" --notes-file "$notes"
+    uses: Ron-warrior/android-kit/.github/workflows/android-release.yml@21bb9b7bbc22fde984e85f4a86c54d960ffb32e2
+    with:
+      app: PocoCast
+      mode: release
+      gradle-dir: .
+      signing: none
+      platform: "34"
+      build-tools: 34.0.0
+      target-sdk: "33"
+      min-target-sdk: "33"
+      allow-rebuild-current: true
+      out: dist
+      publish: ${{ github.event_name != 'pull_request' }}
+      kit-ref: "21bb9b7bbc22fde984e85f4a86c54d960ffb32e2"
+      # PocoCast-specific steps around the shared android-kit build. The sender
+      # library is licensed under PolyForm Noncommercial 1.0.0, so it is fetched
+      # at build time instead of being committed. The signing key lives in the
+      # repository, not in a cache: a cache can be evicted, and a fresh key would
+      # stop Android installing updates over the copy on the phone.
+      pre-build: |
+        bash scripts/bootstrap.sh
+        mkdir -p ~/.android
+        cp signing/debug.keystore ~/.android/debug.keystore
+        test -s ~/.android/debug.keystore
+        # The in-repo AirPlay sender is plain JVM-testable; run its fake-device
+        # and test-vector suite before building the APK.
+        ./gradlew :airplay:testDebugUnitTest --no-daemon --stacktrace

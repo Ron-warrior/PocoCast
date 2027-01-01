@@ -19,8 +19,13 @@ bash scripts/bootstrap.sh
 
 Requirements: JDK 17, Android SDK platform 34 (compileSdk 34, targetSdk 33,
 minSdk 29). `scripts/bootstrap.sh` fetches the AirSonic sender library and the
-Gradle 7.6 wrapper first. CI builds and publishes the release APK on every push
-to `main` with `.github/workflows/build.yml`.
+Gradle 7.6 wrapper first. CI builds the release APK on every push to `main`
+with `.github/workflows/build.yml` and publishes it when the version is new
+(not yet released); at the current 0.5.5 version a push uploads the artifact
+only. That workflow calls the shared
+`Ron-warrior/android-kit` reusable workflow pinned at
+`21bb9b7bbc22fde984e85f4a86c54d960ffb32e2`; PocoCast supplies only a `pre-build` hook (bootstrap,
+committed debug keystore, AirPlay tests) and its build settings.
 
 The in-repo `airplay/` module is PocoCast's own GPL-3.0 AirPlay sender (the
 legacy AirSonic path is still the default until that module is validated on a
