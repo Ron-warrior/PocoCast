@@ -1,0 +1,16 @@
+name: Kit check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kit-check:
+    uses: Ron-warrior/android-kit/.github/workflows/kit-check.yml@v0.1.0
+    with:
+      kit_commit: 7dd1fb09fb0729e3b1f506a34421b6748eca6a46
+      adopter_repo: Ron-warrior/PocoCast

@@ -11,6 +11,13 @@ speak Apple's protocol itself. PocoCast does that: it resolves a link to a
 playable stream, serves it over the LAN when the TV cannot fetch it directly,
 and drives an AirPlay session with the TV.
 
+## Kits
+
+This app adopts the shared [android-kit](https://github.com/Ron-warrior/android-kit).
+Its one-line `Kit check` CI workflow pins android-kit `v0.1.0` head
+`7dd1fb09fb0729e3b1f506a34421b6748eca6a46`; see
+[docs/ADOPT.md](https://github.com/Ron-warrior/android-kit/blob/main/docs/ADOPT.md).
+
 ## Status
 
 The release APK builds in CI; new versions are published on the
@@ -127,8 +134,8 @@ because they are PocoCast-specific: the `pre-build` hook fetches the AirSonic
 sender with `scripts/bootstrap.sh`, copies the committed
 `signing/debug.keystore` into place for release signing, and runs the
 `:airplay:testDebugUnitTest` suite before the APK is built.
-`scripts/android-kit.sh` fetches that exact revision into a cache for local
-builds. To build a release locally:
+`scripts/android-kit.sh` fetches the kit at the pin recorded in that script
+into a cache for local builds. To build a release locally:
 
 ```bash
 bash scripts/bootstrap.sh
