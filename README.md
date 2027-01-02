@@ -29,6 +29,8 @@ experimental and has not been tested on a real Apple TV yet. Treat the first
 cast as a test: report what the status line says and whether the TV starts
 playing.
 
+The newest APK is on the [GitHub release](https://github.com/Ron-warrior/PocoCast/releases/latest) of the newest `main` commit, and the version goes up on every push.
+
 ## What you can cast
 
 - **YouTube links** (`youtube.com/watch?v=…`, `youtu.be/…`, Shorts, live,
@@ -183,7 +185,7 @@ default.
 
 - **PocoCast** is licensed under GPL-3.0. This includes the in-repo `airplay/`
   module, PocoCast's own AirPlay sender written to replace the noncommercial
-  AirSonic library. See [airplay/NOTICE](airplay/NOTICE) for protocol design
+  AirSonic library. See [airplay/PROTOCOL.md](airplay/PROTOCOL.md) for protocol
   references (pyatv under MIT, Kite under LGPL-3.0; no Kite code is copied).
 - **AirSonic sender** (`sender/`, fetched by the bootstrap script): PolyForm
   Noncommercial License 1.0.0. Personal and other noncommercial use is free;
