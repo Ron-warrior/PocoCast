@@ -12,5 +12,5 @@ jobs:
   kit-check:
     uses: Ron-warrior/android-kit/.github/workflows/kit-check.yml@v0.1.0
     with:
-      kit_commit: 7dd1fb09fb0729e3b1f506a34421b6748eca6a46
+      kit_commit: 48a7ac966530d637fc9a499d340652f1859ab2d2
       adopter_repo: Ron-warrior/PocoCast

@@ -14,8 +14,8 @@ and drives an AirPlay session with the TV.
 ## Kits
 
 This app adopts the shared [android-kit](https://github.com/Ron-warrior/android-kit).
-Its one-line `Kit check` CI workflow pins android-kit `v0.1.0` head
-`7dd1fb09fb0729e3b1f506a34421b6748eca6a46`; see
+Its one-line `Kit check` CI workflow pins android-kit
+`48a7ac966530d637fc9a499d340652f1859ab2d2`; see
 [docs/ADOPT.md](https://github.com/Ron-warrior/android-kit/blob/main/docs/ADOPT.md).
 
 ## Status
@@ -125,11 +125,14 @@ as CI does, then run `./gradlew :app:assembleRelease`.
 
 The APK build, version lookup and GitHub release upload use the shared
 [android-kit](https://github.com/Ron-warrior/android-kit) pinned at
-`21bb9b7bbc22fde984e85f4a86c54d960ffb32e2`. CI calls the kit's reusable
-`android-release.yml` workflow, which runs the kit's `apk-build.sh`,
-`version.sh` and `release-readiness.sh` scripts, runs `apk-publish.sh` only
-when a new release version is ready to publish, and caches Gradle
-dependencies between runs. The steps around the kit stay in this repo
+`48a7ac966530d637fc9a499d340652f1859ab2d2`. CI runs on every push to `main`
+and calls the kit's reusable `android-release.yml` workflow, which stamps a
+per-run `<versionName>.<run number>` and versionCode, runs the kit's
+`apk-build.sh`, `version.sh` and `release-readiness.sh` scripts, and then a
+separate publish job with `contents: write` attaches `PocoCast-<version>.apk`
+to a release tag targeting the exact built commit and adds its commit, size
+and SHA-256 provenance. Gradle dependencies are cached between runs. The steps
+around the kit stay in this repo
 because they are PocoCast-specific: the `pre-build` hook fetches the AirSonic
 sender with `scripts/bootstrap.sh`, copies the committed
 `signing/debug.keystore` into place for release signing, and runs the

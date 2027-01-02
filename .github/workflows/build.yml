@@ -3,15 +3,21 @@ name: Build APK
 on:
   push:
     branches: [ main ]
-  pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
-    uses: Ron-warrior/android-kit/.github/workflows/android-release.yml@21bb9b7bbc22fde984e85f4a86c54d960ffb32e2
+    permissions:
+      contents: write
+      actions: read
+    uses: Ron-warrior/android-kit/.github/workflows/android-release.yml@48a7ac966530d637fc9a499d340652f1859ab2d2
     with:
       app: PocoCast
       mode: release
@@ -21,10 +27,11 @@ jobs:
       build-tools: 34.0.0
       target-sdk: "33"
       min-target-sdk: "33"
+      auto-version: true
       allow-rebuild-current: true
       out: dist
-      publish: ${{ github.event_name != 'pull_request' }}
-      kit-ref: "21bb9b7bbc22fde984e85f4a86c54d960ffb32e2"
+      publish: true
+      kit-ref: "48a7ac966530d637fc9a499d340652f1859ab2d2"
       # PocoCast-specific steps around the shared android-kit build. The sender
       # library is licensed under PolyForm Noncommercial 1.0.0, so it is fetched
       # at build time instead of being committed. The signing key lives in the
