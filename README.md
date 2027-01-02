@@ -15,7 +15,7 @@ and drives an AirPlay session with the TV.
 
 This app adopts the shared [android-kit](https://github.com/Ron-warrior/android-kit).
 Its one-line `Kit check` CI workflow pins android-kit
-to the `v0.5.0` tag; see
+to the `v0.5.1` tag; see
 [docs/ADOPT.md](https://github.com/Ron-warrior/android-kit/blob/main/docs/ADOPT.md).
 
 ## Status
