@@ -13,7 +13,7 @@
 # local checkout (for example while testing kit changes).
 set -euo pipefail
 
-ANDROID_KIT_REF="511faeb67a4b0f30d563d162653c9062029d504f"
+ANDROID_KIT_REF="d06b449f226b9bdf399850695674f10378fd8f85"
 ANDROID_KIT_URL="https://github.com/Ron-warrior/android-kit/archive/${ANDROID_KIT_REF}.tar.gz"
 
 [ $# -ge 1 ] || {
