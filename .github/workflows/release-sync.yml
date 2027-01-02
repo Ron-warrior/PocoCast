@@ -17,9 +17,9 @@ permissions:
 
 jobs:
   guard:
-    uses: Ron-warrior/android-kit/.github/workflows/release-sync.yml@v0.5.0
+    uses: Ron-warrior/android-kit/.github/workflows/release-sync.yml@v0.5.1
     with:
       mode: app
       repo: Ron-warrior/PocoCast
       release_tag: ${{ inputs.release_tag }}
-      kit_ref: v0.5.0
+      kit_ref: v0.5.1
