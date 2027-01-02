@@ -17,7 +17,7 @@ jobs:
     permissions:
       contents: write
       actions: read
-    uses: Ron-warrior/android-kit/.github/workflows/android-release.yml@d06b449f226b9bdf399850695674f10378fd8f85
+    uses: Ron-warrior/android-kit/.github/workflows/android-release.yml@v0.2.0
     with:
       app: PocoCast
       mode: release
@@ -31,7 +31,7 @@ jobs:
       allow-rebuild-current: true
       out: dist
       publish: true
-      kit-ref: "d06b449f226b9bdf399850695674f10378fd8f85"
+      kit-ref: "v0.2.0"
       # PocoCast-specific steps around the shared android-kit build. The sender
       # library is licensed under PolyForm Noncommercial 1.0.0, so it is fetched
       # at build time instead of being committed. The signing key lives in the

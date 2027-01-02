@@ -13,7 +13,7 @@
 # local checkout (for example while testing kit changes).
 set -euo pipefail
 
-ANDROID_KIT_REF="d06b449f226b9bdf399850695674f10378fd8f85"
+ANDROID_KIT_REF="v0.2.0"
 ANDROID_KIT_URL="https://github.com/Ron-warrior/android-kit/archive/${ANDROID_KIT_REF}.tar.gz"
 
 [ $# -ge 1 ] || {
@@ -43,7 +43,17 @@ else
         echo "Fetching android-kit @ ${ANDROID_KIT_REF:0:7} ..." >&2
         curl -fsSL "$ANDROID_KIT_URL" -o "$tmp/kit.tar.gz"
         tar -xzf "$tmp/kit.tar.gz" -C "$tmp"
-        src="$tmp/android-kit-${ANDROID_KIT_REF}"
+        src=""
+        for dir in "$tmp"/android-kit-*; do
+            if [ -d "$dir" ]; then
+                src="$dir"
+                break
+            fi
+        done
+        [ -n "$src" ] || {
+            echo "android-kit archive did not unpack a kit folder" >&2
+            exit 1
+        }
         [ -f "$src/bin/$kit_file" ] || {
             echo "android-kit archive did not contain bin/$kit_file" >&2
             exit 1
