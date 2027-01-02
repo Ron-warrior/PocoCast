@@ -15,7 +15,7 @@ and drives an AirPlay session with the TV.
 
 This app adopts the shared [android-kit](https://github.com/Ron-warrior/android-kit).
 Its one-line `Kit check` CI workflow pins android-kit
-`48a7ac966530d637fc9a499d340652f1859ab2d2`; see
+to the `v0.2.0` tag; see
 [docs/ADOPT.md](https://github.com/Ron-warrior/android-kit/blob/main/docs/ADOPT.md).
 
 ## Status
@@ -127,7 +127,7 @@ as CI does, then run `./gradlew :app:assembleRelease`.
 
 The APK build, version lookup and GitHub release upload use the shared
 [android-kit](https://github.com/Ron-warrior/android-kit) pinned at
-`48a7ac966530d637fc9a499d340652f1859ab2d2`. CI runs on every push to `main`
+the `v0.2.0` tag. CI runs on every push to `main`
 and calls the kit's reusable `android-release.yml` workflow, which stamps a
 per-run `<versionName>.<run number>` and versionCode, runs the kit's
 `apk-build.sh`, `version.sh` and `release-readiness.sh` scripts, and then a
