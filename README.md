@@ -185,7 +185,7 @@ default.
 
 - **PocoCast** is licensed under GPL-3.0. This includes the in-repo `airplay/`
   module, PocoCast's own AirPlay sender written to replace the noncommercial
-  AirSonic library. See [airplay/PROTOCOL.md](airplay/PROTOCOL.md) for protocol
+  AirSonic library. See [airplay/NOTICE](airplay/NOTICE) for protocol design
   references (pyatv under MIT, Kite under LGPL-3.0; no Kite code is copied).
 - **AirSonic sender** (`sender/`, fetched by the bootstrap script): PolyForm
   Noncommercial License 1.0.0. Personal and other noncommercial use is free;
