@@ -25,7 +25,7 @@ the shared workflow stamps `<versionName>.<run number>` (for example
 `0.5.5.40`) and a new versionCode, then a separate publish job attaches
 `PocoCast-<version>.apk` to a release tag targeting the exact built commit.
 That workflow calls the shared `Ron-warrior/android-kit` reusable workflow
-pinned at the `v0.2.0` tag; PocoCast supplies only a
+pinned at the `v0.3.0` tag; PocoCast supplies only a
 `pre-build` hook (bootstrap, committed debug keystore, AirPlay tests) and its
 build settings.
 
